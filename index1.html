@@ -1,0 +1,410 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Conversations Practice</title>
+    
+    <!-- Google Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Tajawal", "Tahoma", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,.25);
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .header p {
+            opacity: .8;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        /* Home Button */
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* course (previously slide) */
+        .course {
+            display: none;
+            padding: 35px;
+            animation: fade .5s;
+        }
+
+        .course.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            color: #4f46e5;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* conversation */
+        .message {
+            margin: 18px 0;
+            padding: 18px;
+            border-radius: 18px;
+            max-width: 85%;
+            line-height: 1.8;
+        }
+
+        .me {
+            background: #e0e7ff;
+            margin-right: auto;
+            border-right: 6px solid #4f46e5;
+        }
+
+        .other {
+            background: #dcfce7;
+            margin-left: auto;
+            border-left: 6px solid #16a34a;
+        }
+
+        .name {
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .eng {
+            direction: ltr;
+            text-align: left;
+            font-size: 18px;
+            font-family: Arial, sans-serif;
+        }
+
+        .ar {
+            color: #555;
+            font-size: 15px;
+            margin-top: 8px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* buttons */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #f3f4f6;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .counter {
+            text-align: center;
+            padding: 10px;
+            color: #555;
+            font-weight: bold;
+            background: #f9fafb;
+            border-top: 1px solid #f3f4f6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <a href="index1.html" class="back-btn">Home</a>
+        <h1>English Conversation Practice</h1>
+        <p>Daily conversations with Arabic translation</p>
+    </div>
+
+    <div id="courses"></div>
+
+    <div class="counter" id="counter"></div>
+
+    <div class="controls">
+        <button onclick="prevCourse()">Previous</button>
+        <button onclick="nextCourse()">Next</button>
+    </div>
+
+</div>
+
+<script>
+const conversations = [
+    {
+        title: "التعارف لأول مرة",
+        messages: [
+            ["Ahmed", "Hi, my name is Ahmed. What’s your name?", "مرحباً، اسمي أحمد. ما اسمك؟"],
+            ["Sarah", "Hello, I’m Sarah. Nice to meet you.", "مرحباً، أنا سارة. سعيد بالتعرف عليك."],
+            ["Ahmed", "Nice to meet you too. Where are you from?", "سعيد بالتعرف عليك أيضاً. من أين أنت؟"],
+            ["Sarah", "I’m from Amman, Jordan. How about you?", "أنا من عمان، الأردن. وأنت؟"],
+            ["Ahmed", "I’m from Zarqa, but I study in Amman.", "أنا من الزرقاء، لكني أدرس في عمان."],
+            ["Sarah", "That’s great! What are you studying?", "هذا رائع! ماذا تدرس؟"],
+            ["Ahmed", "I’m studying engineering at the university.", "أنا أدرس الهندسة في الجامعة."],
+            ["Sarah", "Awesome! I’m studying business management.", "رائع! أنا أدرس إدارة الأعمال."],
+            ["Ahmed", "That sounds interesting. We should study together sometime.", "هذا يبدو مثيراً. يجب أن ندرس معاً يوماً ما."],
+            ["Sarah", "Yes, definitely! Let’s exchange numbers.", "نعم بالتأكيد! دعنا نتبادل الأرقام."]
+        ]
+    },
+    {
+        title: "في وقت الاستراحة مع زميل العمل",
+        messages: [
+            ["Colleague", "Good morning! How are you today?", "صباح الخير! كيف حالك اليوم؟"],
+            ["Ahmed", "Good morning! I'm doing well, thank you.", "أنا بخير، شكراً لك."],
+            ["Colleague", "Are you busy today?", "هل أنت مشغول اليوم؟"],
+            ["Ahmed", "Yes, I have a lot of work, but I'm ready.", "نعم لدي الكثير من العمل، لكنني جاهز."],
+            ["Colleague", "If you need any help, let me know.", "إذا احتجت أي مساعدة أخبرني."],
+            ["Ahmed", "Thank you. I really appreciate your help.", "شكراً، أقدر مساعدتك كثيراً."],
+            ["Colleague", "Would you like to have lunch together later?", "هل تريد تناول الغداء معاً لاحقاً؟"],
+            ["Ahmed", "Yes, that sounds great.", "نعم، هذه فكرة رائعة."]
+        ]
+    },
+    {
+        title: "في المطعم وطلب الطعام",
+        messages: [
+            ["Ahmed", "Hello, we have a reservation for two at 7 PM.", "لدينا حجز لطاولتين الساعة السابعة."],
+            ["Waiter", "Of course! Right this way, please.", "طبعاً، من هذا الطريق."],
+            ["Ahmed", "Could we see the menu, please?", "هل يمكن رؤية القائمة؟"],
+            ["Waiter", "Here you go. Take your time.", "تفضلوا، خذوا راحتكم."],
+            ["Ahmed", "I think I’ll go with the grilled chicken.", "أعتقد أنني سأختار الدجاج المشوي."],
+            ["Waiter", "Excellent choice!", "اختيار ممتاز!"]
+        ]
+    },
+    {
+        title: "زيارة الطبيب",
+        messages: [
+            ["Ahmed", "I’ve been feeling a headache and a sore throat for two days.", "أشعر بصداع وألم في الحلق منذ يومين."],
+            ["Doctor", "Have you had a fever?", "هل لديك حمى؟"],
+            ["Ahmed", "Yes, I had a mild fever last night.", "نعم، كانت لدي حمى خفيفة."],
+            ["Doctor", "You might have a mild viral infection.", "قد تكون لديك عدوى فيروسية خفيفة."],
+            ["Ahmed", "What should I do?", "ماذا يجب أن أفعل؟"],
+            ["Doctor", "Rest and drink plenty of fluids.", "الراحة وشرب الكثير من السوائل."]
+        ]
+    },
+    {
+        title: "محادثة في المطار أو محطة الباص",
+        messages: [
+            ["Ahmed", "Excuse me, can you help me find the check-in counter for my flight to London?", "عذراً، هل يمكنك مساعدتي في إيجاد مكتب تسجيل الرحلة إلى لندن؟"],
+            ["Staff", "Of course! The check-in counter is on the second floor, just follow the signs.", "طبعاً! مكتب التسجيل في الطابق الثاني، فقط اتبع الإشارات."],
+            ["Ahmed", "Thank you. Do I need to show my passport at the counter?", "شكراً. هل أحتاج أن أظهر جواز سفري عند المكتب؟"],
+            ["Staff", "Yes, please have your passport and boarding pass ready.", "نعم، رجاءً جهز جواز سفرك وبطاقة الصعود."],
+            ["Ahmed", "Great, I’ll go there now. Is there a place to get some water nearby?", "رائع، سأذهب إلى هناك الآن. هل هناك مكان لأحصل فيه على بعض الماء قريباً؟"],
+            ["Staff", "Yes, there’s a café on the first floor. You can get water there.", "نعم، هناك مقهى في الطابق الأول. يمكنك الحصول على الماء هناك."],
+            ["Ahmed", "Perfect, thank you so much for your help.", "ممتاز، شكراً جزيلاً على مساعدتك."]
+        ]
+    },
+    {
+        title: "الحديث مع صديق جديد في الجامعة",
+        messages: [
+            ["Ahmed", "Hi, I don’t think we’ve met yet. I’m Ahmed, a student in the engineering program.", "مرحباً، أعتقد أننا لم نلتقِ بعد. أنا أحمد، طالب في برنامج الهندسة."],
+            ["Layla", "Hello Ahmed, nice to meet you. I’m Layla, I study business management.", "مرحباً أحمد، سعيد بالتعرف عليك. أنا ليلى، أدرس إدارة الأعمال."],
+            ["Ahmed", "That’s great! How do you like your courses so far?", "هذا رائع! كيف تجدين مقرراتك حتى الآن؟"],
+            ["Layla", "I enjoy them, but some are a bit challenging. How about your engineering classes?", "أنا أستمتع بها، لكن بعضها صعب قليلاً. ماذا عن صفوف الهندسة لديك؟"],
+            ["Ahmed", "They’re really interesting. I especially like the project management class.", "إنها ممتعة جداً. أنا أحب بشكل خاص صف إدارة المشاريع."],
+            ["Layla", "That’s awesome! Maybe we can study together for the next exam.", "هذا رائع! ربما يمكننا أن ندرس معاً للامتحان القادم."],
+            ["Ahmed", "Yes, definitely! Let’s meet at the library tomorrow afternoon.", "نعم، بالتأكيد! دعينا نلتقي في المكتبة غداً بعد الظهر."],
+            ["Layla", "Perfect, I’ll see you then. Good luck with your studies!", "ممتاز، أراك حينها. حظاً سعيداً في دراستك!"],
+            ["Ahmed", "Thank you, you too!", "شكراً، وأنتِ أيضاً!"]
+        ]
+    },
+    {
+        title: "الحديث عن العائلة والهوايات والخطط المستقبلية",
+        messages: [
+            ["Ahmed", "I come from a big family. I have two brothers and one sister.", "أنا من عائلة كبيرة. لدي أخوان وأخت واحدة."],
+            ["Friend", "That sounds nice! Are your siblings older or younger than you?", "يبدو ذلك جميلاً! هل إخوتك أكبر منك أم أصغر؟"],
+            ["Ahmed", "I’m the oldest. My younger brother is still in high school, and my sister is in college.", "أنا الأكبر. أخي الأصغر في المدرسة الثانوية، وأختي في الجامعة."],
+            ["Friend", "That’s great. What do you like to do in your free time?", "رائع. ماذا تحب أن تفعل في وقت فراغك؟"],
+            ["Ahmed", "I love reading books, especially science fiction, and I also enjoy hiking on weekends.", "أحب قراءة الكتب، خاصة الخيال العلمي، وأستمتع أيضاً بالمشي في الطبيعة في عطلات نهاية الأسبوع."],
+            ["Friend", "Cool! Do you have any plans for the future?", "رائع! هل لديك أي خطط للمستقبل؟"],
+            ["Ahmed", "Yes, I hope to finish my degree in two years and then find a job in renewable energy.", "نعم، آمل أن أنهي شهادتي خلال عامين، وبعد ذلك أجد عملاً في مجال الطاقة المتجددة."]
+        ]
+    },
+    {
+        title: "محادثة هاتفية لحجز موعد",
+        messages: [
+            ["Ahmed", "Hello, I’d like to schedule an appointment with the doctor, please.", "مرحباً، أود أن أحجز موعداً مع الطبيب، من فضلك."],
+            ["Receptionist", "Of course. What day and time would work best for you?", "طبعاً. ما اليوم والوقت الذي يناسبك أكثر؟"],
+            ["Ahmed", "I’m available on Friday morning, maybe around 10 AM.", "أنا متاح صباح الجمعة، ربما حوالي الساعة 10 صباحاً."],
+            ["Receptionist", "Let me check. Yes, we have an opening at 10 AM on Friday. Does that work for you?", "دعني أتحقق. نعم، لدينا موعد متاح الساعة 10 صباحاً يوم الجمعة. هل يناسبك ذلك؟"],
+            ["Ahmed", "Yes, that’s perfect. Thank you so much.", "نعم، هذا ممتاز. شكراً جزيلاً."],
+            ["Receptionist", "You’re welcome. We’ll see you on Friday at 10 AM.", "على الرحب والسعة. نراك يوم الجمعة الساعة 10 صباحاً."],
+            ["Ahmed", "Thank you. Have a great day!", "شكراً لك. أتمنى لك يوماً رائعاً."]
+        ]
+    },
+    {
+        title: "محادثة طويلة مع شخص تقابله لأول مرة",
+        messages: [
+            ["Ahmed", "Hi, it’s a nice day, isn’t it? I don’t think we’ve met before.", "مرحباً، إنه يوم لطيف، أليس كذلك؟ أعتقد أننا لم نلتقِ من قبل."],
+            ["Sam", "Hello! You’re right, I don’t think we have. My name is Sam, nice to meet you.", "مرحباً! أنت على حق، أعتقد أننا لم نلتقِ من قبل. اسمي سام، سعيد بالتعرف عليك."],
+            ["Ahmed", "Nice to meet you too, Sam. I often come here for a walk in the park.", "سعيد بالتعرف عليك أيضاً يا سام. غالباً ما آتي إلى هنا للنزهة في الحديقة."],
+            ["Sam", "Same here! I come every weekend to relax and enjoy nature.", "نفس الشيء هنا! آتي كل عطلة أسبوعية لأسترخي وأستمتع بالطبيعة."],
+            ["Ahmed", "That sounds great. Do you live nearby?", "يبدو ذلك رائعاً. هل تسكن قريباً من هنا؟"],
+            ["Sam", "Yes, I live just a few blocks away. It’s really convenient for me to come here.", "نعم، أسكن على بعد بضعة شوارع فقط. من السهل جداً أن آتي إلى هنا."],
+            ["Ahmed", "That’s perfect. Maybe we can come for a walk together sometime.", "هذا ممتاز. ربما يمكننا أن نأتي للنزهة معاً في وقت ما."],
+            ["Sam", "I’d like that! How about next Saturday morning?", "أحب ذلك! ما رأيك في صباح السبت القادم？"],
+            ["Ahmed", "That works for me. Let’s plan to meet here around 9 AM.", "يناسبني ذلك. دعنا نخطط أن نلتقي هنا حوالي الساعة 9 صباحاً."],
+            ["Sam", "Great! I’ll see you then. Have a wonderful day.", "رائع! أراك حينها. أتمنى لك يوماً رائعاً."],
+            ["Ahmed", "You too! Take care.", "وأنت أيضاً! اعتنِ بنفسك."]
+        ]
+    },
+    {
+        title: "الحديث عن العلاقات الأسرية والتحديات",
+        messages: [
+            ["Ahmed", "Lately, I’ve been thinking a lot about my family relationships. There’s been some tension, especially with my parents, and I’m not sure how to approach it.", "مؤخراً، كنت أفكر كثيراً في علاقاتي العائلية. هناك بعض التوتر، خاصة مع والديّ، ولست متأكداً كيف أتعامل مع الأمر."],
+            ["Friend", "I’m really glad you’re sharing this. Family can be really complicated. What do you feel is at the root of the tension?", "أنا سعيد جداً لأنك تشارك هذا. العائلة يمكن أن تكون معقدة جداً. ما الذي تشعر أنه سبب هذا التوتر؟"],
+            ["Ahmed", "I think it’s partly about expectations. They want me to follow a certain path—maybe a more traditional career—while I’m trying to find my own way.", "أعتقد أن السبب جزئياً هو التوقعات. هم يريدون مني أن أسلك طريقاً معيناً، ربما مساراً أكثر تقليدية، بينما أحاول أن أجد طريقي الخاص."],
+            ["Friend", "That sounds really tough. It’s hard when you want their approval, but you also need to stay true to yourself.", "يبدو ذلك صعباً جداً. من الصعب عندما تريد موافقتهم، لكنك تحتاج أيضاً أن تبقى صادقاً مع نفسك."],
+            ["Ahmed", "Exactly. I love them, and I don’t want to hurt them, but I also don’t want to lose myself in the process.", "بالضبط. أنا أحبهم، ولا أريد أن أؤذيهم، لكنني أيضاً لا أريد أن أفقد نفسي في هذه العملية."],
+            ["Friend", "Maybe you can have an open conversation—express how you feel honestly, and let them know you respect them, but you also need to follow your own passion.", "ربما يمكنك إجراء حديث مفتوح، تعبر فيه عن مشاعرك بصدق، وتوضح لهم أنك تحترمهم، لكنك تحتاج أيضاً إلى اتباع شغفك الخاص."],
+            ["Ahmed", "I think I will. I just hope they’ll be able to listen, even if it takes time.", "أعتقد أنني سأفعل ذلك. فقط آمل أن يكونوا قادرين على الاستماع، حتى لو أخذ الأمر وقتاً."],
+            ["Friend", "Take your time. Relationships are a journey, and it’s okay to set boundaries, as long as you do it with love.", "خذ وقتك. العلاقات رحلة، ومن الطبيعي أن تضع حدوداً، طالما أنك تفعل ذلك بحب."],
+            ["Ahmed", "Thank you. I feel a bit more hopeful now. It’s good to know I’m not alone in this.", "شكراً. أشعر بأمل أكبر الآن. من الجيد أن أعرف أنني لست وحدي في هذا."],
+            ["Friend", "Always here for you! Keep me updated, and remember you have a lot of potential—just trust yourself.", "دائماً موجود من أجلك! أخبرني بالتحديثات، وتذكر أن لديك الكثير من الإمكانيات، فقط ثق بنفسك."]
+        ]
+    },
+    {
+        title: "العلاقات الأسرية والحب والصداقة",
+        messages: [
+            ["Ahmed", "Lately, I’ve been thinking a lot about my family dynamics. There’s a lot of love, but also some unspoken tension, especially around big decisions I’m trying to make.", "مؤخراً، كنت أفكر كثيراً في ديناميكية عائلتي. هناك الكثير من الحب، لكن أيضاً بعض التوتر غير المعلن، خاصة حول القرارات الكبيرة التي أحاول أن أتخذها."],
+            ["Friend", "That can be really hard. Family often wants what’s best for us, but sometimes it’s hard for them to understand our choices.", "هذا يمكن أن يكون صعباً جداً. العائلة غالباً تريد الأفضل لنا، لكن أحياناً يكون من الصعب عليهم أن يفهموا اختياراتنا."],
+            ["Ahmed", "Exactly. My parents really hope I take a more traditional route—like staying close to home and choosing a stable career—but I feel this pull to explore new opportunities abroad.", "بالضبط. والداي يأملان حقاً أن أسلك طريقاً أكثر تقليدية، مثل البقاء قريباً من المنزل واختيار مسار مهني ثابت، لكنني أشعر برغبة في استكشاف فرص جديدة في الخارج."],
+            ["Friend", "I know that feeling. I went through something similar. It’s okay to acknowledge their concerns, but it’s also okay to trust yourself and follow what feels right.", "أنا أعرف هذا الشعور. مررت بشيء مشابه. من الطبيعي أن تعترف بمخاوفهم، لكن من الطبيعي أيضاً أن تثق بنفسك وتتبع ما تشعر أنه صحيح."],
+            ["Ahmed", "Yes, and I’m trying to find that balance—being honest with them while still giving myself the chance to grow and experience new things.", "نعم، وأنا أحاول أن أجد ذلك التوازن، أن أكون صادقاً معهم بينما أعطي لنفسي فرصة للتطور وتجربة أشياء جديدة."],
+            ["Friend", "Exactly. And remember, love in a family doesn’t mean always agreeing; it means supporting each other even when paths differ.", "بالضبط. وتذكر، الحب في العائلة لا يعني دائماً الاتفاق، بل يعني دعم بعضنا البعض حتى عندما تختلف المسارات."],
+            ["Ahmed", "That’s really comforting to hear. I also think about how love in friendships works the same way—like with you, I know I can count on you, even if we don’t always choose the same things.", "هذا مريح جداً لسماعه. أفكر أيضاً في أن الحب في الصداقات يعمل بنفس الطريقة، مثلك أنت، أعلم أنني أستطيع الاعتماد عليك حتى لو لم نختر نفس الأشياء دائماً."],
+            ["Friend", "Absolutely. And I’m always here to listen, whether you need advice or just need to talk things out.", "بالتأكيد. وأنا دائماً هنا لأستمع، سواء كنت تحتاج نصيحة أو فقط تحتاج أن تتحدث وتفكر بصوت عالٍ."],
+            ["Ahmed", "Thank you so much. It’s good to know I have people like you who really care and support me.", "شكراً جزيلاً. من الجيد أن أعرف أنني لست وحدي في هذا."]
+        ]
+    }
+];
+
+let current = 0;
+
+function render() {
+    let area = document.getElementById("courses");
+    area.innerHTML = "";
+
+    conversations.forEach((course, index) => {
+        let div = document.createElement("div");
+        div.className = "course";
+
+        if (index === current) {
+            div.classList.add("active");
+        }
+
+        div.innerHTML = `
+            <h2 class="title">
+                ${course.title}
+            </h2>
+            ${course.messages.map((m) => {
+                let cls = m[0] === "Ahmed" || m[0] === "You" ? "me" : "other";
+                return `
+                    <div class="message ${cls}">
+                        <div class="name">${m[0]}</div>
+                        <div class="eng">${m[1]}</div>
+                        <div class="ar">${m[2]}</div>
+                    </div>
+                `;
+            }).join("")}
+        `;
+        area.appendChild(div);
+    });
+
+    document.getElementById("counter").innerHTML = `Course ${current + 1} of ${conversations.length}`;
+}
+
+function nextCourse() {
+    if (current < conversations.length - 1) {
+        current++;
+        render();
+    }
+}
+
+function prevCourse() {
+    if (current > 0) {
+        current--;
+        render();
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>
+
+```

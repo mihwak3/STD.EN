@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Speak English With Others</title>
+
+
+<style>
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(135deg,
+    #667eea,
+    #764ba2,
+    #06b6d4);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+/* Main Container */
+
+.container{
+
+    width:92%;
+
+    max-width:1150px;
+
+    background:white;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,.35);
+
+}
+
+
+
+/* Header */
+
+
+header{
+
+    background:#111827;
+
+    color:white;
+
+    padding:45px;
+
+    text-align:center;
+
+}
+
+
+
+header h1{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+header p{
+
+    font-size:22px;
+
+    color:#cbd5e1;
+
+}
+
+
+
+/* Hero */
+
+
+.hero{
+
+    padding:55px 40px;
+
+    text-align:center;
+
+}
+
+
+
+.hero h2{
+
+    color:#4f46e5;
+
+    font-size:38px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.hero p{
+
+    max-width:850px;
+
+    margin:auto;
+
+    font-size:21px;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+
+
+/* Features */
+
+
+.features{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    padding:30px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.box{
+
+    width:300px;
+
+    padding:35px 25px;
+
+    background:#f8fafc;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    transition:.4s;
+
+}
+
+
+
+.box:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.15);
+
+}
+
+
+
+.box span{
+
+    font-size:45px;
+
+}
+
+
+
+.box h3{
+
+    color:#4f46e5;
+
+    margin:15px 0;
+
+    font-size:24px;
+
+}
+
+
+
+.box p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+
+
+
+/* Course Button */
+
+
+.start{
+
+    text-align:center;
+
+    padding:45px;
+
+}
+
+
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    padding:22px 60px;
+
+    border-radius:60px;
+
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #ff6b6b,
+    #f97316,
+    #4f46e5,
+    #06b6d4
+    );
+
+
+    background-size:300% 300%;
+
+
+    animation:
+
+    gradientMove 5s infinite,
+
+    pulse 2s infinite;
+
+
+    transition:.4s;
+
+}
+
+
+
+.btn:hover{
+
+    transform:
+    scale(1.12)
+    translateY(-5px);
+
+}
+
+
+
+/* Animation */
+
+
+@keyframes gradientMove{
+
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+
+}
+
+
+
+@keyframes pulse{
+
+
+0%{
+
+box-shadow:
+0 0 0 0 rgba(79,70,229,.5);
+
+}
+
+
+70%{
+
+box-shadow:
+0 0 0 25px rgba(79,70,229,0);
+
+}
+
+
+100%{
+
+box-shadow:
+0 0 0 0 rgba(79,70,229,0);
+
+}
+
+
+}
+
+
+
+/* Footer */
+
+
+footer{
+
+background:#111827;
+
+color:white;
+
+text-align:center;
+
+padding:22px;
+
+font-size:16px;
+
+}
+
+
+
+
+/* Mobile */
+
+
+@media(max-width:600px){
+
+
+header h1{
+
+font-size:32px;
+
+}
+
+
+.hero h2{
+
+font-size:28px;
+
+}
+
+
+.btn{
+
+font-size:20px;
+
+padding:18px 35px;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<header>
+
+
+<h1>
+Speak English With Others
+</h1>
+
+
+<p>
+Improve Your English Through Real Conversations
+</p>
+
+
+</header>
+
+
+
+
+<section class="hero">
+
+
+<h2>
+Learn English By Speaking
+</h2>
+
+
+<p>
+
+Master English conversations through realistic dialogues.
+Practice daily situations, improve your vocabulary,
+and gain confidence speaking with others.
+
+</p>
+
+
+</section>
+
+
+
+
+<section class="features">
+
+
+
+<div class="box">
+
+<span>💬</span>
+
+<h3>
+Real Conversations
+</h3>
+
+<p>
+Learn useful English phrases used in everyday life.
+</p>
+
+</div>
+
+
+
+<div class="box">
+
+<span>🌎</span>
+
+<h3>
+Daily Practice
+</h3>
+
+<p>
+Practice conversations about travel, work, study and social life.
+</p>
+
+</div>
+
+
+
+
+<div class="box">
+
+<span>🚀</span>
+
+<h3>
+Speak Confidently
+</h3>
+
+<p>
+Build your speaking skills step by step.
+</p>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+<div class="start">
+
+
+<a class="btn" href="index1.html">
+
+🚀 Start The Course
+
+</a>
+
+
+</div>
+
+
+
+
+
+<footer>
+
+© 2026 Speak English With Others | Learn • Practice • Communicate
+
+</footer>
+
+
+
+
+</div>
+
+
+</body>
+
+</html>
